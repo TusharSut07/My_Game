@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zombie Survival — Last Stand</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="game-header">
+      <div class="title-group">
+        <span class="badge">☣ BIOHAZARD ZONE</span>
+        <h1>ZOMBIE SURVIVAL</h1>
+      </div>
+
+      <div class="header-controls">
+        <div class="control-group">
+          <label for="difficulty-select">Difficulty</label>
+          <select id="difficulty-select" aria-label="Select Difficulty">
+            <option value="easy">Easy (45s)</option>
+            <option value="normal" selected>Normal (60s)</option>
+            <option value="hard">Hard (75s)</option>
+          </select>
+        </div>
+
+        <button id="how-to-play-btn" class="btn btn-info" type="button">❓ How to Play</button>
+        <button id="sound-toggle-btn" class="btn btn-icon" type="button" aria-pressed="true">🔊 Sound: ON</button>
+      </div>
+    </header>
+
+    <!-- Main Single-Frame Game Area -->
+    <main class="arena-section" aria-label="Game Area">
+      <!-- Live HUD -->
+      <div class="hud-bar">
+        <div class="hud-card health-card">
+          <div class="hud-row">
+            <span class="hud-label">HEALTH</span>
+            <span id="health-value" class="hud-value">100 / 100</span>
+          </div>
+          <div class="health-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <div id="health-fill" class="health-fill"></div>
+          </div>
+        </div>
+
+        <div class="hud-card">
+          <span class="hud-label">TIME LEFT</span>
+          <span id="timer-value" class="hud-value highlight-amber">01:00</span>
+        </div>
+
+        <div class="hud-card">
+          <span class="hud-label">SCORE</span>
+          <span id="score-value" class="hud-value highlight-green">0</span>
+        </div>
+
+        <div class="hud-card">
+          <span class="hud-label">KILLS</span>
+          <span id="kills-value" class="hud-value highlight-crimson">0</span>
+        </div>
+
+        <div class="hud-card">
+          <span class="hud-label">HIGH SCORE</span>
+          <span id="highscore-value" class="hud-value highlight-gold">0</span>
+        </div>
+      </div>
+
+      <!-- Canvas Wrapper -->
+      <div class="canvas-wrapper" id="canvas-wrapper">
+        <canvas id="game-canvas" width="1000" height="540"></canvas>
+
+        <!-- Start / Pause / Win / Game Over Overlay -->
+        <div id="game-overlay" class="game-overlay visible">
+          <div class="overlay-card">
+            <p id="overlay-tag" class="overlay-tag">☣ OUTBREAK ALERT</p>
+            <h2 id="overlay-title">LAST STAND</h2>
+            <p id="overlay-message" class="overlay-message">
+              Avoid or defeat approaching zombies until the countdown hits zero!
+            </p>
+
+            <div id="overlay-stats" class="overlay-stats hidden">
+              <div class="stat-pill">
+                <span>Final Score</span>
+                <strong id="final-score">0</strong>
+              </div>
+              <div class="stat-pill">
+                <span>Zombies Defeated</span>
+                <strong id="final-kills">0</strong>
+              </div>
+              <div class="stat-pill">
+                <span>High Score</span>
+                <strong id="final-highscore">0</strong>
+              </div>
+            </div>
+
+            <div class="overlay-actions">
+              <button id="overlay-start-btn" class="btn btn-primary" type="button">▶ Start Game</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Control Buttons -->
+      <div class="action-bar">
+        <button id="start-btn" class="btn btn-primary" type="button">▶ Start</button>
+        <button id="restart-btn" class="btn btn-secondary" type="button">↻ Restart</button>
+        <button id="reset-btn" class="btn btn-danger" type="button">⟲ Reset</button>
+        <button id="reset-hs-btn" class="btn btn-ghost" type="button">Clear High Score</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Hidden How to Play Modal -->
+  <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="help-modal-title">📖 How to Play</h2>
+        <button id="close-help-btn" class="btn btn-icon" type="button" aria-label="Close How to Play">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-section">
+          <h3>Controls</h3>
+          <ul class="instruction-list">
+            <li><span class="key-badge">W A S D</span> or <span class="key-badge">Arrow Keys</span> — Move survivor</li>
+            <li><span class="key-badge">Mouse</span> — Aim flashlight &amp; weapon</li>
+            <li><span class="key-badge">Left Click</span> or <span class="key-badge">Space</span> — Shoot</li>
+            <li><span class="key-badge">P</span> or <span class="key-badge">Esc</span> — Pause / Resume</li>
+          </ul>
+        </div>
+
+        <div class="modal-section">
+          <h3>Zombie Types &amp; Pickups</h3>
+          <div class="legend-grid">
+            <div class="legend-item">
+              <span class="dot walker"></span>
+              <div><strong>Walker</strong><small>Balanced speed • +10 pts</small></div>
+            </div>
+            <div class="legend-item">
+              <span class="dot runner"></span>
+              <div><strong>Runner</strong><small>Fast &amp; agile • +20 pts</small></div>
+            </div>
+            <div class="legend-item">
+              <span class="dot brute"></span>
+              <div><strong>Brute</strong><small>High HP • +35 pts</small></div>
+            </div>
+            <div class="legend-item">
+              <span class="dot medkit"></span>
+              <div><strong>Medkit</strong><small>Restores +20 HP</small></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rules-box">
+          <strong>Win:</strong> Survive until the timer reaches <code>00:00</code>. &nbsp;|&nbsp;
+          <strong>Game Over:</strong> Health drops to <code>0</code>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

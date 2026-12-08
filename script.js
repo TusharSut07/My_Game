@@ -1,8 +1,3 @@
-// ==========================================================
-// ZOMBIE SURVIVAL — LAST STAND
-// Student Project: HTML5 Canvas + CSS + Vanilla JavaScript
-// ==========================================================
-
 // DOM Elements
 const canvas = document.getElementById("game-canvas");
 const ctx = canvas.getContext("2d");
@@ -88,9 +83,7 @@ let particles = [];
 let floatingTexts = [];
 let pickups = [];
 
-// ==========================================================
 // Web Audio API Sound Effects (Zombie Groans + Combat)
-// ==========================================================
 let audioCtx = null;
 
 function ensureAudioContext() {
@@ -243,9 +236,7 @@ function playChord(frequencies, duration, waveType, volume) {
   });
 }
 
-// ==========================================================
 // High Score (Local Storage)
-// ==========================================================
 function loadHighScore() {
   try {
     const saved = localStorage.getItem(HIGH_SCORE_STORAGE_KEY);
@@ -263,9 +254,7 @@ function saveHighScore(value) {
   }
 }
 
-// ==========================================================
 // Modal Controls (How to Play)
-// ==========================================================
 let pausedByHelpModal = false;
 
 function openHelpModal() {
@@ -285,9 +274,7 @@ function closeHelpModal() {
   }
 }
 
-// ==========================================================
 // Game Lifecycle Controls
-// ==========================================================
 function resetEntities() {
   const config = DIFFICULTY_CONFIG[difficultySelect.value];
   score = 0;
@@ -394,9 +381,7 @@ function endGame(didWin) {
   }
 }
 
-// ==========================================================
 // Overlay & HUD Updates
-// ==========================================================
 function showOverlay(tag, title, messageHtml, buttonText, showStats, tagVariant) {
   overlayTagEl.textContent = tag;
   overlayTagEl.className = "overlay-tag" + (tagVariant ? ` ${tagVariant}` : "");
@@ -453,9 +438,7 @@ function triggerScreenShake() {
   canvasWrapper.classList.add("shake");
 }
 
-// ==========================================================
 // Spawning & Combat
-// ==========================================================
 function spawnZombie() {
   const config = DIFFICULTY_CONFIG[difficultySelect.value];
   if (zombies.length >= config.maxZombies) return;
@@ -545,9 +528,7 @@ function addFloatingText(x, y, text, color) {
   floatingTexts.push({ x, y, text, color, life: 0.75 });
 }
 
-// ==========================================================
 // Update Loop
-// ==========================================================
 function update(dt) {
   const config = DIFFICULTY_CONFIG[difficultySelect.value];
 
@@ -707,10 +688,7 @@ function update(dt) {
 
   updateHUD();
 }
-
-// ==========================================================
 // Rendering
-// ==========================================================
 function drawArenaFloor() {
   ctx.fillStyle = "#080d14";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -884,9 +862,7 @@ function gameLoop(timestamp) {
   animationFrameId = requestAnimationFrame(gameLoop);
 }
 
-// ==========================================================
 // Event Listeners (addEventListener)
-// ==========================================================
 window.addEventListener("keydown", (event) => {
   keys.add(event.code);
 
